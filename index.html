@@ -54,7 +54,7 @@ body{-webkit-touch-callout:none}
 .lbls{position:absolute;inset:0;pointer-events:none}
 .lbl{position:absolute;transform:translate(-50%,-100%);background:rgba(255,255,255,.92);color:var(--ink);font-weight:900;font-size:.8rem;padding:.05rem .45rem;border-radius:10px;white-space:nowrap}
 .lbl.sm{font-size:.72rem;background:rgba(255,255,255,.85)}
-.lbl.side{transform:translate(-50%,-50%)}
+.lbl.beside{transform:translate(-50%,-50%)}
 .lbl.sun{background:#ffd34d}
 .lbl.tw{background:var(--pink);color:#fff}
 .lbl.np{background:#fff;color:#c0392b}
@@ -161,10 +161,6 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:1rem}
   .fit .stage{aspect-ratio:auto;height:100%;min-height:0}
   .fit .panel{height:100%;overflow-y:auto;overscroll-behavior:contain}
   footer{display:none}
-}
-.rot{display:none}
-@media (orientation:portrait) and (max-width:1100px){
-  /* 直向提醒已依老師要求關閉 */
 }
 .rotc{background:#fff;border-radius:24px;padding:1.2rem 1.4rem;text-align:center;max-width:440px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .rotc svg{width:140px;height:105px}
@@ -368,14 +364,6 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:1rem}
 </main>
 <footer>可以用兩指放大整個網頁，也可以按上方「A＋」把字變大。</footer>
 <div class="toast" id="toast"></div>
-<div class="rot" id="rotate" role="dialog" aria-modal="true" aria-labelledby="rotT">
-  <div class="rotc">
-    <svg viewBox="0 0 120 90" aria-hidden="true"><g class="tab"><rect x="42" y="17" width="36" height="56" rx="6" fill="#bfe1ff" stroke="#132f4c" stroke-width="4"/><circle cx="60" cy="66" r="2.5" fill="#132f4c"/><circle cx="60" cy="42" r="9" fill="#ffd34d"/></g></svg>
-    <p class="rt" id="rotT">請把平板轉成橫向喔！</p>
-    <p>橫著拿，模型會比較大、比較好看。</p>
-    <button class="pk" id="rotOk">我知道了</button>
-  </div>
-</div>
 
 <script src="three.min.js"></script>
 <script>
@@ -741,7 +729,7 @@ function placeLabels(){
   const nw = new T.Vector3(); gl.ntip.getWorldPosition(nw); items.push(['北', nw.clone().add(new T.Vector3(0,0.45,0)), 'np']);
   if (gl.ghosts.visible) ['春分','夏至','秋分','冬至'].forEach((n,k) => {
     const p = gl.ghosts.children[k].position;  /* label is placed beside the earth on screen, never on it */
-    items.push([n, p.clone(), 'sm side', p.distanceTo(gl.E) < ER*2.2 ? ER + 1.0 : ER*0.5 + 0.1]);
+    items.push([n, p.clone(), 'sm beside', p.distanceTo(gl.E) < ER*2.2 ? ER + 1.0 : ER*0.5 + 0.1]);
   });
   while (LBL.length < items.length){ const dv = document.createElement('div'); box.appendChild(dv); LBL.push(dv); }
   LBL.forEach((dv, i) => {
@@ -1293,7 +1281,6 @@ function bind(){
   $('#zOut').onclick = () => { z = Math.max(0.8, +(z - 0.1).toFixed(2)); applyZ(); };
   document.documentElement.style.setProperty('--z', z);
   $('#sndTest').onclick = soundTest;
-  $('#rotOk').onclick = () => document.documentElement.classList.add('rotok');
   // model
   $('#dSlider').oninput = e => { stopPlay(); setDay(+e.target.value); };
   $('#dPrev').onclick = () => { stopPlay(); setDay(doy() - 1); };
